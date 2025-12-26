@@ -1,0 +1,30 @@
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Ride the Future</h1>
+    <p>Premium Electric Bikes Built for Performance & Freedom</p>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container">
+    <h2>Featured Models</h2>
+    
+    <div class="product-grid">
+      <div class="product-item" *ngFor="let product of featuredProducts">
+        <div class="product-image-wrapper">
+          <img 
+            [src]="product.image" 
+            [alt]="product.name"
+            class="product-image"
+          >
+        </div>
+        
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-price">
+          €{{ product.price.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

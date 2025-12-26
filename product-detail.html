@@ -1,0 +1,33 @@
+<section class="product-detail">
+  <div class="container" *ngIf="bike; else notFound">
+    <div class="product-layout">
+      <!-- Large isolated bike image -->
+      <div class="product-image-wrapper">
+        <img 
+          [src]="bike.image" 
+          [alt]="bike.name"
+          class="product-image"
+        >
+      </div>
+
+      <!-- Details -->
+      <div class="product-info">
+        <h1 class="product-name">{{ bike.name }}</h1>
+        <p class="product-price">€{{ bike.price.toLocaleString('de-DE', { minimumFractionDigits: 2 }) }}</p>
+        <p class="product-description">{{ bike.description }}</p>
+
+        <div class="actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-wishlist">Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <h2>Bike not found</h2>
+      <p>The selected model doesn't exist.</p>
+    </div>
+  </ng-template>
+</section>
